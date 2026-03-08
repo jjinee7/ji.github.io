@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>디지털 리터러시 전문가 전지은 | Portfolio</title>
+    <!-- Google Fonts: Noto Sans KR (기본) & Gamja Flower (제목용) -->
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;700&family=Gamja+Flower&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #8ecae6; /* 옅은 하늘색 (Main Color) */
+            --primary-dark: #6fb3d2; /* 조금 더 짙은 하늘색 (Hover용) */
+            --secondary-color: #ffb347; /* 따뜻한 오렌지/옐로우 (포인트 컬러) */
+            --bg-color: #f0f9ff; /* 아주 연한 하늘색 배경 */
+            --text-dark: #334155;
+            --text-light: #64748b;
+            --card-bg: #ffffff;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Noto Sans KR', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-dark);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* --- Navigation --- */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+
+        .logo {
+            font-weight: 700;
+            font-size: 1.2rem;
+            color: var(--primary-dark);
+            cursor: pointer;
+            font-family: 'Gamja Flower', cursive;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 1.5rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-dark);
+            font-weight: 400;
+            transition: color 0.3s;
+            cursor: pointer;
+            font-size: 0.95rem;
+        }
+
+        .nav-links a:hover, .nav-links a.active {
+            color: var(--primary-dark);
+            font-weight: 700;
+        }
+
+        /* --- Page Structure --- */
+        .page {
+            display: none;
+            min-height: 100vh;
+            padding-top: 80px;
+            animation: fadeInPage 0.4s ease-out;
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        @keyframes fadeInPage {
+            from { opacity: 0; transform: translateY(5px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* --- Common Section Styles --- */
+        .page-header {
+            padding: 4rem 2rem;
+            text-align: center;
+            background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%);
+        }
+
+        .page-header h2 {
+            font-family: 'Gamja Flower', cursive;
+            font-size: 3rem;
+            color: #0369a1;
+            margin-bottom: 0.5rem;
+        }
+
+        section {
+            padding: 4rem 2rem;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        /* --- Hero Section --- */
+        .hero {
+            height: 60vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 2rem;
+            background: linear-gradient(135deg, #e0f2fe 0%, #bae6fd 100%);
+        }
+
+        .hero h1 {
+            font-size: clamp(2.2rem, 6vw, 3.5rem);
+            margin-bottom: 1.5rem;
+            word-break: keep-all;
+            color: #0369a1;
+            font-family: 'Gamja Flower', cursive;
+        }
+
+        .hero p {
+            font-size: 1.1rem;
+            color: #0c4a6e;
+            max-width: 700px;
+        }
+
+        /* --- About Card --- */
+        .about-card {
+            background: var(--card-bg);
+            padding: 3rem;
+            border-radius: 40px;
+            box-shadow: 0 10px 30px rgba(14, 165, 233, 0.08);
+            border: 1px solid #e0f2fe;
+            margin-top: -2rem;
+        }
+
+        .about-header {
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+            margin-bottom: 2rem;
+            border-bottom: 2px solid #f0f9ff;
+            padding-bottom: 1.5rem;
+        }
+
+        .profile-img-wrapper {
+            flex-shrink: 0;
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            overflow: hidden;
+            box-shadow: 0 8px 15px rgba(0,0,0,0.1);
+            background-color: #eee;
+            border: 3px solid white;
+        }
+
+        .profile-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .about-title {
+            font-family: 'Gamja Flower', cursive;
+            font-size: 2.8rem;
+            color: #0369a1;
+        }
+
+        .name-highlight {
+            display: inline-block;
+            transition: transform 0.3s ease;
+        }
+
+        @keyframes blink-effect {
+            0% { opacity: 1; }
+            50% { opacity: 0.2; }
+            100% { opacity: 1; }
+        }
+
+        .name-highlight:hover {
+            animation: blink-effect 0.8s infinite;
+            cursor: pointer;
+            color: var(--primary-dark);
+        }
+
+        .email-info {
+            margin-top: 1.5rem;
+            padding: 1rem;
+            background-color: var(--bg-color);
+            border-radius: 20px;
+            display: inline-block;
+        }
+
+        .email-info b {
+            color: var(--primary-dark);
+            margin-right: 10px;
+        }
+
+        .email-info a {
+            color: var(--text-dark);
+            text-decoration: none;
+            font-weight: 700;
+            transition: color 0.3s;
+        }
+
+        .email-info a:hover {
+            color: var(--secondary-color);
+        }
+
+        /* --- Projects Page --- */
+        .project-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 2rem;
+            background: white;
+            border-radius: 25px;
+            margin-bottom: 1.5rem;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.03);
+            border: 1px solid #e0f2fe;
+        }
+
+        .project-info h4 {
+            font-size: 1.2rem;
+            color: #0369a1;
+            margin-bottom: 0.3rem;
+        }
+
+        .project-info p {
+            color: var(--text-light);
+            font-size: 0.95rem;
+        }
+
+        .badge {
+            background: var(--secondary-color);
+            color: white;
+            padding: 0.4rem 1rem;
+            border-radius: 10px;
+            font-size: 0.85rem;
+            font-weight: bold;
+        }
+
+        /* --- Reviews Page --- */
+        .review-card {
+            background: #fff;
+            padding: 2.5rem;
+            border-radius: 30px;
+            border-top: 6px solid var(--primary-color);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+            margin-bottom: 2rem;
+            position: relative;
+        }
+
+        .review-content {
+            font-size: 1.05rem;
+            color: var(--text-dark);
+            line-height: 1.8;
+            margin-bottom: 1.5rem;
+            font-style: italic;
+        }
+
+        .review-meta {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            border-top: 1px solid #f1f5f9;
+            padding-top: 1rem;
+        }
+
+        .review-avatar {
+            font-size: 1.5rem;
+        }
+
+        .review-author b {
+            color: var(--primary-dark);
+            display: block;
+        }
+
+        .btn-home {
+            margin-top: 3rem;
+            display: inline-block;
+            padding: 0.8rem 2rem;
+            border: 2px solid var(--primary-dark);
+            color: var(--primary-dark);
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .btn-home:hover {
+            background: var(--primary-dark);
+            color: white;
+        }
+
+        /* --- Footer --- */
+        footer {
+            text-align: center;
+            padding: 3rem;
+            font-size: 0.85rem;
+            color: var(--text-light);
+        }
+
+        @media (max-width: 768px) {
+            .about-header { flex-direction: column; text-align: center; }
+            .project-item { flex-direction: column; align-items: flex-start; gap: 1rem; }
+            .about-title { font-size: 2.2rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="logo" onclick="navigateTo('home')">전지은 포트폴리오</div>
+        <ul class="nav-links">
+            <li><a onclick="navigateTo('home')" id="nav-home">홈</a></li>
+            <li><a onclick="navigateTo('projects')" id="nav-projects">활동기록</a></li>
+            <li><a onclick="navigateTo('reviews')" id="nav-reviews">수업후기</a></li>
+        </ul>
+    </nav>
+
+    <!-- 1. Home Page -->
+    <main id="home-page" class="page active">
+        <header class="hero">
+            <h1>복잡한 설계도에서<br>따뜻한 교육의 현장으로</h1>
+            <p>터보압축기 공력설계의 시선과 교육자의 다정한 소통을 결합합니다.</p>
+        </header>
+
+        <section>
+            <div class="about-card">
+                <div class="about-header">
+                    <div class="profile-img-wrapper">
+                        <img src="me.png" alt="전지은 프로필 사진" class="profile-img" onerror="this.src='https://picsum.photos/120/120?grayscale'">
+                    </div>
+                    <h2 class="about-title">안녕하세요, <span class="name-highlight">전지은</span>입니다</h2>
+                </div>
+                <div class="about-description">
+                    <p>저는 <strong>터보압축기 공력설계</strong> 엔지니어로 쌓아온 분석적 사고를 바탕으로, 현재는 <strong>디지털 리터러시 교육 전문가</strong>로서 세상을 더 쉽게 연결하는 일을 하고 있습니다.</p>
+                    <p>초등학생부터 시니어까지, 누구나 기술의 주인이 될 수 있도록 폭넓은 소통과 신뢰를 바탕으로 강의합니다.</p>
+                    
+                    <div class="email-info">
+                        <b>Email:</b> <a href="mailto:jji_nee@naver.com">jji_nee@naver.com</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- 2. Projects Page -->
+    <main id="projects-page" class="page">
+        <header class="page-header">
+            <h2>활동기록</h2>
+            <p>다양한 현장에서 함께한 소중한 시간들입니다.</p>
+        </header>
+
+        <section>
+            <div class="project-item">
+                <div class="project-info">
+                    <h4>성남시 초등/중등 특강</h4>
+                    <p>레고 스파이크 프라임, 딥페이크 예방, 영상 크리에이터 교육</p>
+                </div>
+                <span class="badge">총 16회기</span>
+            </div>
+            <div class="project-item">
+                <div class="project-info">
+                    <h4>안양시 초등학생 코딩</h4>
+                    <p>스크래치 블록코딩 심화 과정 진행</p>
+                </div>
+                <span class="badge">8회기</span>
+            </div>
+            <div class="project-item">
+                <div class="project-info">
+                    <h4>의왕시 중학생 로봇 코딩</h4>
+                    <p>레고 스파이크 프라임 피지컬 컴퓨팅 교육</p>
+                </div>
+                <span class="badge">5회기</span>
+            </div>
+            <div class="project-item">
+                <div class="project-info">
+                    <h4>하남시 중학생 코칭</h4>
+                    <p>학습코칭 3회기 및 AI 리터러시 교육 진행</p>
+                </div>
+                <span class="badge">3회기</span>
+            </div>
+            <div style="text-align: center;">
+                <a onclick="navigateTo('home')" class="btn-home">홈으로 돌아가기</a>
+            </div>
+        </section>
+    </main>
+
+    <!-- 3. Reviews Page -->
+    <main id="reviews-page" class="page">
+        <header class="page-header">
+            <h2>수업후기</h2>
+            <p>학생들과 담당자분들이 남겨주신 따뜻한 한마디입니다.</p>
+        </header>
+
+        <section>
+            <div class="review-card">
+                <p class="review-content">"레고로 로봇을 만드는 게 너무 재미있었어요! 선생님이 쉽게 설명해주셔서 끝까지 완성할 수 있었습니다."</p>
+                <div class="review-meta">
+                    <span class="review-avatar">👦</span>
+                    <div class="review-author"><b>성남시 중학생 A군</b><span>레고 스파이크 프라임 수업</span></div>
+                </div>
+            </div>
+            <div class="review-card">
+                <p class="review-content">"생성형 AI 기초를 눈높이에 맞춰 천천히 알려주셔서 이제는 저도 이미지를 만들 수 있게 됐어요. 자신감이 생겼습니다!"</p>
+                <div class="review-meta">
+                    <span class="review-avatar">👵</span>
+                    <div class="review-author"><b>시니어 AI 교육 수강생 B님</b><span>AI 기초 과정</span></div>
+                </div>
+            </div>
+            <div class="review-card">
+                <p class="review-content">"공학적 배경을 가진 선생님이라 그런지 딥페이크 예방 교육이 훨씬 체계적이고 신뢰가 갔습니다."</p>
+                <div class="review-meta">
+                    <span class="review-avatar">👩‍🏫</span>
+                    <div class="review-author"><b>아동센터 담당 교사 C님</b><span>디지털 윤리 특강</span></div>
+                </div>
+            </div>
+            <div style="text-align: center;">
+                <a onclick="navigateTo('home')" class="btn-home">홈으로 돌아가기</a>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2024 Jeon Ji-eun. Built with ❤️ for Digital Literacy.</p>
+    </footer>
+
+    <script>
+        function navigateTo(pageId) {
+            document.querySelectorAll('.page').forEach(page => {
+                page.classList.remove('active');
+            });
+            
+            const targetPage = document.getElementById(pageId + '-page');
+            if(targetPage) {
+                targetPage.classList.add('active');
+            }
+
+            document.querySelectorAll('.nav-links a').forEach(link => {
+                link.classList.remove('active');
+            });
+            const activeNav = document.getElementById('nav-' + pageId);
+            if(activeNav) {
+                activeNav.classList.add('active');
+            }
+
+            window.scrollTo(0, 0);
+        }
+
+        window.onload = function() {
+            navigateTo('home');
+        };
+    </script>
+</body>
+</html>
